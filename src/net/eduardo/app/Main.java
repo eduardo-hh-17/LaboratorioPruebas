@@ -1,10 +1,9 @@
 package net.eduardo.app;
 
-import net.eduardo.app.Genero;
-import net.eduardo.app.VideoJuego;
-
+import java.io.*;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * @author manana
@@ -40,6 +39,15 @@ public class Main {
 
 
     public static void main(String[] args) {
+
+
+        myWrite("Rojo","Azul","Amarillo");
+        String text = myReader("C:\\Users\\manana\\Desktop\\Prueba\\colores.txt");
+        System.out.println(text);
+
+
+
+
 
         Gato miGato = new Gato("Machete", 8);
         Gato otroGato = new Gato("GatonConBotas", 2);
@@ -117,6 +125,64 @@ public class Main {
 
 
     }
+
+
+    public static String myReader (String file){
+        StringBuilder sb = new StringBuilder();
+        try (FileReader fr = new FileReader("C:\\Users\\manana\\Desktop\\Prueba\\colores.txt");
+             BufferedReader br = new BufferedReader (fr)){
+
+
+            String line;
+            while ((line = br.readLine())!=null){
+                sb.append(line+"\n");
+            }
+
+            System.out.println(sb);
+        }
+        catch (IOException e) {
+//            throw new RuntimeException(e);
+            System.err.println("Se ha producido un error IO");
+            e.printStackTrace();
+        }
+        return sb.toString();
+    }
+
+
+    //========================ESCRITURA=================================
+    public static void myWrite (String... colores){
+        myWrite(false,colores);
+    }
+
+    public static void myWrite (boolean mode, String... colores){
+        myWrite(mode, "C:\\Users\\manana\\Desktop\\Prueba\\colores.txt",colores);
+    }
+
+
+    public static void myWrite (boolean mode, String file, String... colores){
+
+        try (FileWriter fw = new FileWriter(file,mode);
+             BufferedWriter bw = new BufferedWriter (fw)){
+
+            String txt = Arrays.stream(colores)
+                            .parallel()
+                            .collect(Collectors.joining("\n"));
+
+            bw.write(txt);
+
+
+        }
+        catch (IOException e) {
+//            throw new RuntimeException(e);
+            System.err.println("Se ha producido un error IO");
+            e.printStackTrace();
+        }
+    }
+
+
+
+
+
     static {
         VideoJuego v1 = new VideoJuego("Cyberpunk 2077", "CD Projekt Red", Genero.RPG, 60, LocalDate.of(2020, 10, 12), 7.8);
         VideoJuego v2 = new VideoJuego("Captain Tsubasa: World Fighters", "Bandai", Genero.FOOTBALL, 50, LocalDate.of(2026, 8, 20), 6.7);
