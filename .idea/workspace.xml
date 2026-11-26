@@ -4,10 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b15c278a-42b4-4d9c-939f-340eeacc1494" name="Changes" comment="Primer Commit Laboratorio de Pruebas">
+    <list default="true" id="b15c278a-42b4-4d9c-939f-340eeacc1494" name="Changes" comment="Pruebas de entrada y salida Java I/O">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/net/eduardo/app/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/net/eduardo/app/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/net/eduardo/app/VideoJuego.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/net/eduardo/app/VideoJuego.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -32,12 +32,71 @@
     &quot;assignee&quot;: &quot;eduardo-hh-17&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/eduardo-hh-17/LaboratorioPruebas.git&quot;,
-    &quot;accountId&quot;: &quot;0f50f0d0-c22c-4f19-9b16-c54cee78a2d3&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/eduardo-hh-17/LaboratorioPruebas.git",
+    "accountId": "af0b8d79-6b86-4c2f-9d5f-f34c240a9843"
   }
-}</component>
+}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="9.408763845390126E-139" />
+      <entry key="S2" value="3.114462758160196E-35" />
+      <entry key="S5" value="1.5754202496805407E-14" />
+      <entry key="S10" value="1.2676085635474718E-7" />
+      <entry key="S30" value="0.006134396831328363" />
+      <entry key="S60" value="0.11751331856921442" />
+      <entry key="M2" value="0.7631604674920369" />
+      <entry key="M5" value="3.754035501795311" />
+      <entry key="M10" value="7.384431146287715" />
+      <entry key="M15" value="9.447478881376355" />
+      <entry key="M30" value="12.22350556658861" />
+      <entry key="H1" value="13.964288742541855" />
+      <entry key="H2" value="14.942000314874162" />
+      <entry key="H4" value="15.460519976666532" />
+      <entry key="D1" value="15.908591656795766" />
+      <entry key="W1" value="15.986904526693424" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.000000005082855" />
+      <entry key="S30" value="1.0046763252955753" />
+      <entry key="S60" value="1.152781801238075" />
+      <entry key="M2" value="1.9242611388367756" />
+      <entry key="M5" value="4.215089887168055" />
+      <entry key="M10" value="6.527075698776185" />
+      <entry key="M15" value="7.819165395280497" />
+      <entry key="M30" value="9.571847214732758" />
+      <entry key="H1" value="10.68425762987607" />
+      <entry key="H2" value="11.314140178249932" />
+      <entry key="H4" value="11.649720821034299" />
+      <entry key="D1" value="11.940567972912582" />
+      <entry key="W1" value="11.991483522406075" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="2.0134092876783674E-5" />
+      <entry key="MS500" value="0.1150234563281094" />
+      <entry key="S2" value="0.5823667932342279" />
+      <entry key="S5" value="0.805524291048766" />
+      <entry key="S10" value="0.8975101816745136" />
+      <entry key="S30" value="0.9751838788495825" />
+      <entry key="S60" value="1.248667345991324" />
+      <entry key="M2" value="2.666162031129928" />
+      <entry key="M5" value="7.946055379137901" />
+      <entry key="M10" value="13.892073860193069" />
+      <entry key="M15" value="17.25074030526987" />
+      <entry key="M30" value="21.78541592337225" />
+      <entry key="H1" value="24.642953444402817" />
+      <entry key="H2" value="26.253168165805118" />
+      <entry key="H4" value="27.108707923612887" />
+      <entry key="D1" value="27.848897415989757" />
+      <entry key="W1" value="27.978350421742313" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7,
   &quot;fromUser&quot;: false
@@ -79,8 +138,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.200" />
       </set>
     </attachedChunks>
   </component>
@@ -112,7 +170,22 @@
     <MESSAGE value="Primer commit Laboratorio de Pruebas Java SE 21" />
     <MESSAGE value="Primer commit Laboratorio de Pruebas Java SE 21 CMICE" />
     <MESSAGE value="Primer Commit Laboratorio de Pruebas" />
-    <option name="LAST_COMMIT_MESSAGE" value="Primer Commit Laboratorio de Pruebas" />
+    <MESSAGE value="Pruebas de entrada y salida Java I/O" />
+    <option name="LAST_COMMIT_MESSAGE" value="Pruebas de entrada y salida Java I/O" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/net/eduardo/app/Main.java</url>
+          <line>272</line>
+          <properties>
+            <option name="lambda-ordinal" value="0" />
+          </properties>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

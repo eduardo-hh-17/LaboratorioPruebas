@@ -1,6 +1,10 @@
 package net.eduardo.app;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -13,11 +17,11 @@ import java.util.stream.Collectors;
 public class Main {
 
     static List<VideoJuego> videojuegoList = new ArrayList<>();
-    static Set<VideoJuego> videojuegoSet = new HashSet<>();
+    static Set<VideoJuego> videojuegoSet = new TreeSet<>();
 
 
-    final class Prueba extends Main {
 
+    final class Prueba /*extends Main*/{ //Se puede hacer el extends Main, pero en este caso no es necesario
 
     }
 
@@ -41,10 +45,20 @@ public class Main {
     public static void main(String[] args) {
 
 
-        myWrite("Rojo","Azul","Amarillo");
-        String text = myReader("C:\\Users\\manana\\Desktop\\Prueba\\colores.txt");
-        System.out.println(text);
+        //=========================PRUEBA FICHEROS IO JAVA ========================================
+//        myWrite("Rojo","Azul","Amarillo");
+//        String text = myReader("C:\\Users\\manana\\Desktop\\Prueba\\colores.txt");
+//        System.out.println(text);
 
+
+        //=================================PRUEBA PATH Y PATHS NIO JAVA ===============================
+        System.out.println(Arrays.toString(videojuegoList.getFirst().toString().split("Book")));
+
+        Path p = Path.of("C:\\Users\\manana\\Desktop\\Pruebas\\Test\\books.csv");
+
+        if(outputVideoJuego(videojuegoList, p)){
+            inputVideoJuego(p).forEach(System.out::println);
+        }
 
 
 
@@ -69,19 +83,24 @@ public class Main {
 //        Main.Prueba obj3 = obj2.new Prueba();
 
 
-        VideoJuego v1 = new VideoJuego("Cyberpunk 2077", "CD Projekt Red", Genero.RPG, 50, LocalDate.of(2020, 10, 12), 7.8);
-        VideoJuego v2 = new VideoJuego("Cyberpunk 2077", "CD Projekt Red", Genero.RPG, 60, LocalDate.of(2024, 10, 12), 7.8);
-        VideoJuego v3 = new VideoJuego("Cyberpunk 2077", "CD Projekt Red", Genero.RPG, 68, LocalDate.of(2026, 10, 12), 7.8);
-        VideoJuego v4 = new VideoJuego("Cyberpunk 2077", "CD Projekt (pero evil)", Genero.RPG, 68, LocalDate.of(2026, 10, 12), 7.8);
+//        VideoJuego v1 = new VideoJuego("GTA VI", "Rockstar", Genero.RPG, 50, LocalDate.of(2020, 10, 12), 10);
+//        serializeVideoJuego("C:\\Users\\manana\\Desktop\\Prueba\\videoJuego.ser", v1);
+//        System.out.println(deserializeVideoJuego("C:\\Users\\manana\\Desktop\\Prueba\\videoJuego.ser"));
 
-        videojuegoList.sort(new Comparator<VideoJuego>() {
-            @Override
-            public int compare(VideoJuego o1, VideoJuego o2) {
-                return (int) (o2.getRanking() * 10) - (int) (o1.getRanking() * 10);
-            }
-        });
 
-        videojuegoList.forEach(System.out::println);
+
+//        VideoJuego v2 = new VideoJuego("Cyberpunk 2077", "CD Projekt Red", Genero.RPG, 60, LocalDate.of(2024, 10, 12), 7.8);
+//        VideoJuego v3 = new VideoJuego("Cyberpunk 2077", "CD Projekt Red", Genero.RPG, 68, LocalDate.of(2026, 10, 12), 7.8);
+//        VideoJuego v4 = new VideoJuego("Cyberpunk 2077", "CD Projekt (pero evil)", Genero.RPG, 68, LocalDate.of(2026, 10, 12), 7.8);
+//
+//        videojuegoList.sort(new Comparator<VideoJuego>() {
+//            @Override
+//            public int compare(VideoJuego o1, VideoJuego o2) {
+//                return (int) (o2.getRanking() * 10) - (int) (o1.getRanking() * 10);
+//            }
+//        });
+//
+//        videojuegoList.forEach(System.out::println);
     //    juegosList.stream()
     //    .limit(10)
     //    .forEach(videjuego -> system.out.println(videojuego.getTittle()));
@@ -132,13 +151,13 @@ public class Main {
         try (FileReader fr = new FileReader("C:\\Users\\manana\\Desktop\\Prueba\\colores.txt");
              BufferedReader br = new BufferedReader (fr)){
 
-
             String line;
             while ((line = br.readLine())!=null){
                 sb.append(line+"\n");
             }
 
             System.out.println(sb);
+
         }
         catch (IOException e) {
 //            throw new RuntimeException(e);
@@ -150,34 +169,127 @@ public class Main {
 
 
     //========================ESCRITURA=================================
-    public static void myWrite (String... colores){
-        myWrite(false,colores);
+//    public static void myWrite (String... colores){
+//        myWrite(false,colores);
+//    }
+
+    public static void myWrite (String file, String... colores){
+        myWrite(false, file,colores);
     }
 
-    public static void myWrite (boolean mode, String... colores){
-        myWrite(mode, "C:\\Users\\manana\\Desktop\\Prueba\\colores.txt",colores);
+
+    public static void myWrite (boolean mode, String file, String... colores)  {
+
+        File realFile = new File(file);
+        if(realFile.exists()){
+            try (FileWriter fw = new FileWriter(file,mode);
+                 BufferedWriter bw = new BufferedWriter (fw)){
+
+                String txt = Arrays.stream(colores)
+                        .parallel()
+                        .collect(Collectors.joining("\n"));
+
+                if (realFile.isHidden()){
+                    bw.write(txt);
+                    realFile.setReadOnly();
+                }
+
+
+            }
+            catch (IOException ex) {
+//            throw new RuntimeException(e);
+                System.err.println(ex);
+
+            }
+
+        }
+        else{
+            System.out.println("La ruta que esta facilitando no existe. \n Procedo a crearlo....");
+            realFile.getParentFile().mkdirs();
+
+
+            try {
+                realFile.createNewFile();
+                Files.setAttribute(realFile.toPath(), "dos:hidden", true);
+
+            } catch (IOException e) {
+                System.err.println("Hola");
+            }
+            myWrite(false,file,colores);
+        }
+
     }
 
+    public static void serializeVideoJuego (String filePath, VideoJuego videoJuego){
+        try (FileOutputStream fos =  new FileOutputStream (filePath);
+            ObjectOutputStream oos = new ObjectOutputStream(fos))
+        {
 
-    public static void myWrite (boolean mode, String file, String... colores){
-
-        try (FileWriter fw = new FileWriter(file,mode);
-             BufferedWriter bw = new BufferedWriter (fw)){
-
-            String txt = Arrays.stream(colores)
-                            .parallel()
-                            .collect(Collectors.joining("\n"));
-
-            bw.write(txt);
-
+           oos.writeObject(videoJuego);
 
         }
         catch (IOException e) {
-//            throw new RuntimeException(e);
-            System.err.println("Se ha producido un error IO");
             e.printStackTrace();
         }
     }
+
+    public static VideoJuego deserializeVideoJuego (String filePath) {
+        VideoJuego videojuego = null;
+
+        try (FileInputStream fis = new FileInputStream(filePath);
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
+
+            videojuego = (VideoJuego) ois.readObject();
+
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
+        }
+        return videojuego;
+    }
+
+
+
+
+    public static boolean outputVideoJuego (List<VideoJuego> videojuego, Path p){
+        StandardOpenOption option = (p.toFile().exists()) ? StandardOpenOption.APPEND : StandardOpenOption.CREATE;
+
+        try {
+            Files.write(p, videojuego.stream().map(b->b.toString()).toList(), StandardCharsets.UTF_8, option);
+        } catch (IOException e) {
+            System.err.println(e);
+            return false;
+        }
+        return true;
+    }
+
+    public static List <VideoJuego> inputVideoJuego (Path p){
+
+        String filename = p.getFileName().toString();
+        List <VideoJuego> miLista = new ArrayList<>();
+
+        if(filename.substring(filename.lastIndexOf('.')).equals("cvs")){
+
+            try {
+                miLista = Files.lines(p, StandardCharsets.UTF_8)
+                        .map(b -> b.split(","))
+                          .map(a -> new VideoJuego(a[0]
+                                                                ,a[1]
+                                                                ,Genero.METROIDVANIA.valueOf(a[2])
+                                                                ,Integer.parseInt(a[3])
+                                                                ,LocalDate.parse(a[4])
+                                                                ,Double.parseDouble(a[5])))
+                                            .collect(Collectors.toList());
+            }
+            catch (IOException e) {
+                System.err.println(e);
+            }
+
+        }else System.err.println("a");
+        return miLista;
+
+    }
+
+
 
 
 

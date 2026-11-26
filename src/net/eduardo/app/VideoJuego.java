@@ -1,5 +1,6 @@
 package net.eduardo.app;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Locale;
 import java.util.Objects;
@@ -7,11 +8,11 @@ import java.util.Objects;
 /**
  * @author manana
  **/
-public class VideoJuego implements Comparable <VideoJuego>{
+public class VideoJuego implements Comparable <VideoJuego>, Serializable {
     private String title, autor;
     private Genero genero;
     private int pag;
-    private LocalDate fecha;
+    private  transient LocalDate fecha;
     private double ranking;
 
 
@@ -86,6 +87,10 @@ public class VideoJuego implements Comparable <VideoJuego>{
                 '}';
     }
 
+
+    public String getCSV(){
+        return title + ";" + autor + ";" + genero + ";" + pag + ";" + fecha + ";" + ranking;
+    }
 
     @Override
     public boolean equals(Object o) {
